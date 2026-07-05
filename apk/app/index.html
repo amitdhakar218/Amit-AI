@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Amit AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            text-align: center;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        #output {
+            margin-top: 20px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🤖 Amit AI</h2>
+
+<input id="input" placeholder="Type your message..." />
+<br>
+<button onclick="send()">Send</button>
+
+<div id="output"></div>
+
+<script>
+async function send() {
+    let text = document.getElementById("input").value;
+
+    document.getElementById("output").innerText =
+        "Processing: " + text;
+
+    // dummy response (backend connect later)
+    setTimeout(() => {
+        document.getElementById("output").innerText =
+            "AI Response:\n" + text;
+    }, 1000);
+}
+</script>
+
+</body>
+</html>

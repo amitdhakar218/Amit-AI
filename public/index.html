@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Amit AI</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f0f0f;
+    color: white;
+    display: flex;
+    height: 100vh;
+}
+
+#sidebar {
+    width: 250px;
+    background: #1a1a1a;
+    padding: 10px;
+}
+
+#main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+h2 {
+    margin: 0;
+    padding: 15px;
+    background: #111;
+}
+
+#chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.msg {
+    padding: 10px;
+    border-radius: 8px;
+    max-width: 70%;
+}
+
+.user {
+    background: #2b7cff;
+    align-self: flex-end;
+}
+
+.bot {
+    background: #333;
+    align-self: flex-start;
+}
+
+.input-area {
+    display: flex;
+    padding: 10px;
+    background: #111;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+}
+
+button {
+    padding: 10px;
+    background: #2b7cff;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="sidebar">
+    <h3>Chats</h3>
+    <button onclick="newChat()">+ New Chat</button>
+    <div id="chat-list"></div>
+</div>
+
+<div id="main">
+
+<h2>🤖 Amit AI</h2>
+
+<div id="chat-box"></div>
+
+<div class="input-area">
+    <input id="user-input" placeholder="Type message..." />
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+let currentChat = "default";
+
+// LOAD CHAT
+function loadChat() {
+    const data = localStorage.getItem(currentChat);
+    document.getElementById("chat-box").innerHTML = data || "";
+}
+
+// SAVE CHAT
+function saveChat() {
+    const box = document.getElementById("chat-box");
+    localStorage.setItem(currentChat, box.innerHTML);
+}
+
+// NEW CHAT
+function newChat() {
+    currentChat = "chat_" + Date.now();
+    document.getElementById("chat-box").innerHTML = "";
+    saveChat();
+}
+
+// SEND MESSAGE (STREAMING FIXED)
+async function sendMessage() {
+
+    let input = document.getElementById("user-input");
+    let text =}
